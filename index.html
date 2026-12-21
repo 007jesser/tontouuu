@@ -36,6 +36,13 @@
   }
 
   .emoji { position: fixed; top: -60px; z-index: 4; pointer-events: none; animation: fall linear forwards; }
+  body.gate-open .emoji { z-index: 101; }   /* fall in front of the entry screen */
+  .mini-face {
+    top: -130px;
+    background: url("tonte.jpg") 49% 67% / 112% auto no-repeat;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%);
+            mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%);
+  }
 
   /* ---------- content ---------- */
   main { position: relative; z-index: 10; max-width: 980px; margin: 0 auto; padding: 40px 20px 140px; text-align: center; }
@@ -76,11 +83,11 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes pulse { 50% { opacity: .4; } }
   @keyframes wobble { 0%,100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(4deg) scale(1.08); } }
-  @keyframes fall { to { transform: translateY(calc(100vh + 120px)) rotate(720deg); } }
+  @keyframes fall { to { transform: translateY(calc(100vh + 220px)) rotate(720deg); } }
   @media (prefers-reduced-motion: reduce) { h1, #gate .face { animation: none; } }
 </style>
 </head>
-<body>
+<body class="gate-open">
 
 <div id="gate">
   <div class="face"></div>
@@ -161,12 +168,20 @@
   }
 
   const EMOJIS = ['😂','🤣','🕶️','🌴','🌈','💙','🔥','💯','🤓','🎉','🪪','👀','🥳','😎','🍍'];
+  // Drops one falling item: usually an emoji, sometimes a small Tonte face.
   function dropEmoji() {
     const e = document.createElement('div');
-    e.className = 'emoji';
-    e.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+    if (Math.random() < 0.3) {
+      const w = 34 + Math.random() * 40;
+      e.className = 'emoji mini-face';
+      e.style.width = w + 'px';
+      e.style.height = (w * FACE_RATIO) + 'px';
+    } else {
+      e.className = 'emoji';
+      e.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+      e.style.fontSize = (16 + Math.random() * 22) + 'px';
+    }
     e.style.left = Math.random() * 100 + 'vw';
-    e.style.fontSize = (16 + Math.random() * 22) + 'px';
     e.style.animationDuration = (4 + Math.random() * 5) + 's';
     document.body.appendChild(e);
     e.addEventListener('animationend', () => e.remove());
@@ -193,9 +208,12 @@
     startSong();
     const gate = document.getElementById('gate');
     if (gate) gate.remove();
+    document.body.classList.remove('gate-open');
     for (let i = 0; i < 8; i++) addFace();
-    if (!reduce) { tick(); setInterval(dropEmoji, 250); }
+    if (!reduce) tick();
   }
+  // The rain of emojis and faces starts right away, on the entry screen too.
+  if (!reduce) setInterval(dropEmoji, 250);
   ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev =>
     document.addEventListener(ev, enter, { capture: true })
   );
