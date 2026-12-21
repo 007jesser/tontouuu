@@ -173,16 +173,30 @@
   const song = document.getElementById('song');
   const pp = document.getElementById('playpause');
   pp.onclick = () => {
-    if (song.paused) { song.play().catch(() => {}); pp.textContent = '⏸ pause'; }
-    else { song.pause(); pp.textContent = '▶ play'; }
+    if (song.paused) { userPaused = false; startSong(); }
+    else { userPaused = true; song.pause(); pp.textContent = '▶ play'; }
   };
 
-  document.getElementById('gate').addEventListener('click', function () {
-    this.remove();
-    song.play().catch(() => { pp.textContent = '▶ play'; });
+  // Start the song on the very first interaction anywhere (click, tap or key),
+  // before doing anything else, so the browser counts it as user-initiated.
+  let started = false, userPaused = false;
+  function startSong() {
+    song.volume = 1;
+    const p = song.play();
+    if (p) p.then(() => { pp.textContent = '⏸ pause'; }).catch(() => { pp.textContent = '▶ play'; });
+  }
+  function enter() {
+    if (started) { if (song.paused && !userPaused) startSong(); return; }
+    started = true;
+    startSong();
+    const gate = document.getElementById('gate');
+    if (gate) gate.remove();
     for (let i = 0; i < 8; i++) addFace();
     if (!reduce) { tick(); setInterval(dropEmoji, 250); }
-  });
+  }
+  ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev =>
+    document.addEventListener(ev, enter, { capture: true })
+  );
 
   document.getElementById('more').onclick = () => addFace();
   document.getElementById('party').onclick = () => {
