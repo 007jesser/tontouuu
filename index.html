@@ -1,12 +1,194 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>TONTE 🕶️ Official Fan Club</title>
+<style>
+  :root { --blue: #1452d9; --deep: #0b2a7a; --sky: #dce8ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Arial Black", Impact, system-ui, sans-serif;
+    color: var(--deep);
+    background: repeating-linear-gradient(45deg, #fff 0 40px, var(--sky) 40px 80px);
+    overflow-x: hidden;
+  }
+
+  /* ---------- enter screen ---------- */
+  #gate {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+    background: var(--blue); color: #fff; text-align: center; cursor: pointer;
+  }
+  #gate .face { width: 180px; height: 270px; position: static; animation: spin 2s linear infinite; }
+  #gate h2 { font-size: clamp(28px, 6vw, 56px); margin: 0; }
+  #gate p { margin: 0; font-family: system-ui, sans-serif; font-size: 20px; animation: pulse 1s ease-in-out infinite; }
+
+  /* ---------- the face ---------- */
+  .face {
+    position: fixed; z-index: 5; pointer-events: none;
+    background: url("tonte.jpg") 49% 67% / 112% auto no-repeat;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%);
+            mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%);
+    will-change: transform;
+  }
+
+  .emoji { position: fixed; top: -60px; z-index: 4; pointer-events: none; animation: fall linear forwards; }
+
+  /* ---------- content ---------- */
+  main { position: relative; z-index: 10; max-width: 980px; margin: 0 auto; padding: 40px 20px 140px; text-align: center; }
+  h1 {
+    font-size: clamp(56px, 14vw, 150px); margin: 10px 0 0; color: var(--blue);
+    text-shadow: 5px 5px 0 #fff, 10px 10px 0 var(--deep);
+    animation: wobble 1.6s ease-in-out infinite;
+  }
+  .tag { font-size: clamp(18px, 3.5vw, 28px); margin: 6px 0 30px; }
+  .card {
+    background: #fff; border: 6px solid var(--blue); border-radius: 24px;
+    padding: 24px; margin: 30px auto; box-shadow: 12px 12px 0 var(--deep);
+  }
+  .card h3 { margin: 0 0 16px; font-size: clamp(22px, 4vw, 34px); color: var(--blue); }
+  #idcard {
+    width: 100%; max-width: 720px; border-radius: 18px; display: block; margin: 0 auto;
+    transform: rotate(-3deg); transition: transform .3s; box-shadow: 0 18px 40px rgba(11,42,122,.35);
+  }
+  #idcard:hover { transform: rotate(2deg) scale(1.05); }
+  .facts { list-style: none; padding: 0; margin: 0; font-family: system-ui, sans-serif; font-size: 19px; font-weight: 700; text-align: left; }
+  .facts li { padding: 10px 14px; border-bottom: 2px dashed var(--sky); }
+  .facts li:last-child { border-bottom: 0; }
+  button, .btn {
+    font: inherit; font-size: 18px; border: 0; cursor: pointer; text-decoration: none;
+    background: var(--blue); color: #fff; padding: 14px 24px; border-radius: 999px;
+    box-shadow: 5px 5px 0 var(--deep); display: inline-block; margin: 6px;
+  }
+  button:active, .btn:active { transform: translate(3px,3px); box-shadow: 2px 2px 0 var(--deep); }
+  #count { font-size: clamp(40px, 9vw, 80px); color: var(--blue); }
+
+  #music {
+    position: fixed; right: 16px; bottom: 16px; z-index: 50;
+    background: #fff; border: 4px solid var(--blue); border-radius: 18px; padding: 10px 14px;
+    font-family: system-ui, sans-serif; font-weight: 700; box-shadow: 6px 6px 0 var(--deep);
+  }
+  #music a { color: var(--blue); }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 50% { opacity: .4; } }
+  @keyframes wobble { 0%,100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(4deg) scale(1.08); } }
+  @keyframes fall { to { transform: translateY(calc(100vh + 120px)) rotate(720deg); } }
+  @media (prefers-reduced-motion: reduce) { h1, #gate .face { animation: none; } }
+</style>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <p>This is a basic HTML page.</p>
+
+<div id="gate">
+  <div class="face"></div>
+  <h2>⚠️ ATTENTION ⚠️<br>TONTE IS ARRIVING</h2>
+  <p>👉 click anywhere to enter 👈</p>
+</div>
+
+<main>
+  <h1>TONTE</h1>
+  <p class="tag">🕶️ Le seul. L'unique. La légende de Centrale Supersexe. 🕶️</p>
+
+  <section class="card">
+    <h3>🪪 His official papers (100% real, trust me)</h3>
+    <img id="idcard" src="id.jpg" alt="Tonte's very real Hawaii driver license">
+  </section>
+
+  <section class="card">
+    <h3>📋 Fun facts about Tonte</h3>
+    <ul class="facts">
+      <li>🌴 Has a Hawaii driver license. Has never been to Hawaii.</li>
+      <li>👓 Glasses so round they have their own orbit.</li>
+      <li>🎂 Born in 1981 according to the card. Nobody asks questions.</li>
+      <li>🎵 Knows every word of Havanagina. Every. Single. One.</li>
+      <li>🧔 Beard: certified 💯 by the committee.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h3>😂 Tonte counter</h3>
+    <div id="count">1</div>
+    <button id="more">➕ MORE TONTE</button>
+    <button id="party">🎉 TONTE PARTY</button>
+  </section>
+</main>
+
+<div id="music">
+  🎵 Havanagina<br>
+  <button id="playpause" style="font-size:14px;padding:8px 14px;">⏸ pause</button>
+  <a href="https://www.youtube.com/watch?v=vHSNZK4Je-Y" target="_blank" rel="noopener">▶ open on YouTube</a>
+</div>
+
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+
+<script>
+  const FACE_RATIO = 1.5;            // height / width of the face oval
+  const faces = [];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function addFace(size) {
+    const w = size || 50 + Math.random() * 90;
+    const el = document.createElement('div');
+    el.className = 'face';
+    el.style.width = w + 'px';
+    el.style.height = (w * FACE_RATIO) + 'px';
+    document.body.appendChild(el);
+    faces.push({
+      el, w, h: w * FACE_RATIO,
+      x: Math.random() * (innerWidth - w),
+      y: Math.random() * (innerHeight - w * FACE_RATIO),
+      vx: (Math.random() < .5 ? -1 : 1) * (1.5 + Math.random() * 3),
+      vy: (Math.random() < .5 ? -1 : 1) * (1.5 + Math.random() * 3),
+      r: Math.random() * 360,
+      vr: (Math.random() < .5 ? -1 : 1) * (2 + Math.random() * 6)
+    });
+    document.getElementById('count').textContent = faces.length;
+  }
+
+  function tick() {
+    for (const f of faces) {
+      f.x += f.vx; f.y += f.vy; f.r += f.vr;
+      if (f.x < 0 || f.x > innerWidth - f.w)  { f.vx *= -1; f.x = Math.max(0, Math.min(f.x, innerWidth - f.w)); }
+      if (f.y < 0 || f.y > innerHeight - f.h) { f.vy *= -1; f.y = Math.max(0, Math.min(f.y, innerHeight - f.h)); }
+      f.el.style.transform = `translate(${f.x}px, ${f.y}px) rotate(${f.r}deg)`;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const EMOJIS = ['😂','🤣','🕶️','🌴','🌈','💙','🔥','💯','🤓','🎉','🪪','👀','🥳','😎','🍍'];
+  function dropEmoji() {
+    const e = document.createElement('div');
+    e.className = 'emoji';
+    e.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+    e.style.left = Math.random() * 100 + 'vw';
+    e.style.fontSize = (16 + Math.random() * 22) + 'px';
+    e.style.animationDuration = (4 + Math.random() * 5) + 's';
+    document.body.appendChild(e);
+    e.addEventListener('animationend', () => e.remove());
+  }
+
+  const song = document.getElementById('song');
+  const pp = document.getElementById('playpause');
+  pp.onclick = () => {
+    if (song.paused) { song.play().catch(() => {}); pp.textContent = '⏸ pause'; }
+    else { song.pause(); pp.textContent = '▶ play'; }
+  };
+
+  document.getElementById('gate').addEventListener('click', function () {
+    this.remove();
+    song.play().catch(() => { pp.textContent = '▶ play'; });
+    for (let i = 0; i < 8; i++) addFace();
+    if (!reduce) { tick(); setInterval(dropEmoji, 250); }
+  });
+
+  document.getElementById('more').onclick = () => addFace();
+  document.getElementById('party').onclick = () => {
+    for (let i = 0; i < 12; i++) addFace(30 + Math.random() * 60);
+    for (let i = 0; i < 40; i++) setTimeout(dropEmoji, i * 40);
+  };
+</script>
 </body>
 </html>
